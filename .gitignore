@@ -1,0 +1,18 @@
+# Build output
+/html-bloat-audit
+/html-bloat-audit.exe
+/dist/
+
+# Generated reports (default output name)
+bloat-report-*.md
+
+# Go tooling
+*.test
+*.out
+coverage.*
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
