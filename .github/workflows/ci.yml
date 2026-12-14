@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Format, vet and test
+        run: make check
+      - name: Build
+        run: make build
+      - name: Smoke test against fixture
+        run: ./html-bloat-audit testdata/sample.html -o /tmp/report.md && grep -q '## 10. Suggested next steps' /tmp/report.md
